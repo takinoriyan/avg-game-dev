@@ -1,0 +1,40 @@
+﻿《红线》Ren'Py 开发包
+==============================
+
+双击「启动游戏.bat」即可运行游戏。
+
+目录说明
+--------
+renpy-sdk\       Ren'Py 8.6.1 引擎本体（不要随意删改）
+redline\         《红线》游戏项目
+  game\script.rpy       剧本（36 场 / 645 句，由 Excel 表自动生成）
+  game\images.rpy       背景与立绘定义、立绘站位缩放
+  game\characters.rpy   角色名与名字颜色
+  game\options.rpy      游戏名、版本
+  game\gui.rpy          分辨率 1920x1080、中文字体
+  game\screens.rpy      界面布局
+  game\images\bg\      背景图（image1.png ~ image28.png）
+  game\images\sprites\ 立绘（xiaoshuai_01.png 等，按角色命名）
+  game\fonts\           思源黑体
+  tools\build_script.py 改完 Excel 后重新生成剧本
+  tools\import_art.py   正式美术一键替换占位图
+  素材映射.csv           逻辑素材名 ↔ 文件名 ↔ 引用名 对照表
+
+常用操作
+--------
+1. 运行游戏：双击「启动游戏.bat」
+2. 剧情流程：主菜单「剧情流程」按钮可查看 36 场章节列表，点击任意场次从该处开始；已读场次会标注"已读"
+3. 改台词：直接编辑 game\script.rpy，保存后重新运行即可
+4. 改立绘大小/站位：编辑 game\images.rpy 里的 transform（zoom 为缩放，当前 0.52≈画面 2/3 高）
+5. 换正式美术：把 PNG 按「小帅-立绘1.png」「image.1.png」命名放进
+   redline\tools\new_art\，然后运行：
+       python redline\tools\import_art.py
+6. 表格更新后重建剧本：
+       python redline\tools\build_script.py
+
+注意事项
+--------
+· 文件名、目录名请勿改成含空格或特殊符号的写法。
+· 若用 Ren'Py 启动器（renpy-sdk\renpy.exe 不带参数）打开，需手动把
+  redline 文件夹添加为项目。
+· 打包发行版（exe）时用启动器里的「构建分发版」功能。
